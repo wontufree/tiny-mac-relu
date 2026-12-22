@@ -1,0 +1,1205 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+1. Executing Liberty frontend: /home/runner/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+[INFO] Using SDC file '/home/runner/work/tiny-mac-relu/tiny-mac-relu/runs/wokwi/06-yosys-synthesis/synthesis.abc.sdc' for ABC…
+
+2. Executing Verilog-2005 frontend: /home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v
+Parsing SystemVerilog input from `/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v' to AST representation.
+Storing AST representation for module `$abstract\tt_um_wontufree_mac_relu'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\tt_um_wontufree_mac_relu'.
+Generating RTLIL representation for module `\tt_um_wontufree_mac_relu'.
+
+4.1. Analyzing design hierarchy..
+Top module:  \tt_um_wontufree_mac_relu
+
+4.2. Analyzing design hierarchy..
+Top module:  \tt_um_wontufree_mac_relu
+Removing unused module `$abstract\tt_um_wontufree_mac_relu'.
+Removed 1 unused modules.
+Renaming module tt_um_wontufree_mac_relu to tt_um_wontufree_mac_relu.
+
+5. Executing ATTRMAP pass (move or copy attributes).
+
+6. Executing TRIBUF pass.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \tt_um_wontufree_mac_relu
+
+7.2. Analyzing design hierarchy..
+Top module:  \tt_um_wontufree_mac_relu
+Removed 0 unused modules.
+
+8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:64$7 in module tt_um_wontufree_mac_relu.
+Removed a total of 0 dead cases.
+
+10. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+11. Executing PROC_INIT pass (extract init attributes).
+
+12. Executing PROC_ARST pass (detect async resets in processes).
+
+13. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+14. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\tt_um_wontufree_mac_relu.$proc$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:64$7'.
+     1/1: $0\acc_q[11:0]
+
+15. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+16. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\tt_um_wontufree_mac_relu.\acc_q' using process `\tt_um_wontufree_mac_relu.$proc$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:64$7'.
+  created $dff cell `$procdff$23' with positive edge clock.
+
+17. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+18. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\tt_um_wontufree_mac_relu.$proc$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:64$7'.
+Removing empty process `tt_um_wontufree_mac_relu.$proc$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:64$7'.
+Cleaned up 3 empty switches.
+
+19. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_wontufree_mac_relu...
+Found and reported 0 problems.
+
+20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+<suppressed ~3 debug messages>
+
+21. Executing FLATTEN pass (flatten design).
+
+22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+23. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+Removed 2 unused cells and 13 unused wires.
+<suppressed ~3 debug messages>
+
+24. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+25. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 14 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+26. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_wontufree_mac_relu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+27. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_wontufree_mac_relu.
+Performed a total of 0 changes.
+
+28. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 14 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+29. Executing OPT_DFF pass (perform DFF optimizations).
+
+30. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+31. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+32. Executing FSM pass (extract and optimize FSM).
+
+32.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+32.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+32.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+32.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+32.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+32.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+32.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+32.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+34. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 14 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+35. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_wontufree_mac_relu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+36. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_wontufree_mac_relu.
+Performed a total of 0 changes.
+
+37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 14 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+38. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$23 ($dff) from module tt_um_wontufree_mac_relu (D = $procmux$15_Y, Q = \acc_q, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$24 ($sdff) from module tt_um_wontufree_mac_relu (D = \next_acc, Q = \acc_q).
+
+39. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+Removed 3 unused cells and 3 unused wires.
+<suppressed ~4 debug messages>
+
+40. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+41. Rerunning OPT passes. (Maybe there is more to do…)
+
+42. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_wontufree_mac_relu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+43. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_wontufree_mac_relu.
+Performed a total of 0 changes.
+
+44. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 13 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+45. Executing OPT_DFF pass (perform DFF optimizations).
+
+46. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+47. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+48. Executing WREDUCE pass (reducing word size of cells).
+Converting cell tt_um_wontufree_mac_relu.$mul$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:44$1 ($mul) from unsigned to signed.
+Removed top 4 bits (of 8) from port A of cell tt_um_wontufree_mac_relu.$mul$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:44$1 ($mul).
+Removed top 4 bits (of 8) from port B of cell tt_um_wontufree_mac_relu.$mul$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:44$1 ($mul).
+Converting cell tt_um_wontufree_mac_relu.$add$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:53$2 ($add) from unsigned to signed.
+Removed top 1 bits (of 13) from port A of cell tt_um_wontufree_mac_relu.$add$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:53$2 ($add).
+Removed top 5 bits (of 13) from port B of cell tt_um_wontufree_mac_relu.$add$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:53$2 ($add).
+Removed top 1 bits (of 13) from port B of cell tt_um_wontufree_mac_relu.$gt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:58$3 ($gt).
+Removed top 1 bits (of 13) from port B of cell tt_um_wontufree_mac_relu.$lt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:59$4 ($lt).
+Removed top 11 bits (of 12) from port B of cell tt_um_wontufree_mac_relu.$gt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:77$9 ($gt).
+Removed top 3 bits (of 12) from port B of cell tt_um_wontufree_mac_relu.$gt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:78$10 ($gt).
+
+49. Executing PEEPOPT pass (run peephole optimizers).
+
+50. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+51. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module tt_um_wontufree_mac_relu:
+  creating $macc model for $add$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:53$2 ($add).
+  creating $macc model for $mul$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:44$1 ($mul).
+  merging $macc model for $mul$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:44$1 into $add$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:53$2.
+  creating $macc cell for $add$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:53$2: $auto$alumacc.cc:382:replace_macc$30
+  creating $alu model for $gt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:58$3 ($gt): new $alu
+  creating $alu model for $gt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:77$9 ($gt): new $alu
+  creating $alu model for $gt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:78$10 ($gt): new $alu
+  creating $alu model for $lt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:59$4 ($lt): new $alu
+  creating $alu cell for $lt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:59$4: $auto$alumacc.cc:512:replace_alu$35
+  creating $alu cell for $gt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:78$10: $auto$alumacc.cc:512:replace_alu$42
+  creating $alu cell for $gt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:77$9: $auto$alumacc.cc:512:replace_alu$55
+  creating $alu cell for $gt$/home/runner/work/tiny-mac-relu/tiny-mac-relu/src/project.v:58$3: $auto$alumacc.cc:512:replace_alu$68
+  created 4 $alu and 1 $macc cells.
+
+52. Executing SHARE pass (SAT-based resource sharing).
+
+53. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+<suppressed ~6 debug messages>
+
+54. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 29 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+55. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_wontufree_mac_relu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+56. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_wontufree_mac_relu.
+Performed a total of 0 changes.
+
+57. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 29 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+58. Executing OPT_DFF pass (perform DFF optimizations).
+
+59. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+Removed 3 unused cells and 13 unused wires.
+<suppressed ~8 debug messages>
+
+60. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+61. Rerunning OPT passes. (Maybe there is more to do…)
+
+62. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_wontufree_mac_relu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+63. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_wontufree_mac_relu.
+Performed a total of 0 changes.
+
+64. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 25 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+65. Executing OPT_DFF pass (perform DFF optimizations).
+
+66. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+67. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+68. Executing MEMORY pass.
+
+68.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+68.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+68.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+68.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+68.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+68.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+68.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+68.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+68.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+68.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+69. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+70. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+<suppressed ~1 debug messages>
+
+71. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 36 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+72. Executing OPT_DFF pass (perform DFF optimizations).
+
+73. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+74. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+75. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+76. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 25 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+77. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_wontufree_mac_relu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+78. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_wontufree_mac_relu.
+Performed a total of 0 changes.
+
+79. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 25 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+80. Executing OPT_SHARE pass.
+
+81. Executing OPT_DFF pass (perform DFF optimizations).
+
+82. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+83. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+84. Executing TECHMAP pass (map to technology primitives).
+
+84.1. Executing Verilog-2005 frontend: /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+84.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$83c0606cb8010091b91783969e65197905cd08a6\_90_alu for cells of type $alu.
+Using template $paramod$ca2aefc62102c359aab17cc17f992b5f808fa64f\_90_alu for cells of type $alu.
+Using template $paramod$c262a9eba992bd375aee69244ae82bb2c8f55fe5\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \ui_in [3:0] * \ui_in [7:4] (4x4 bits, signed)
+  add \acc_q (12 bits, signed)
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod$2780480d52179e2db572a6e5133edf36e733d32e\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~780 debug messages>
+
+85. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+<suppressed ~385 debug messages>
+
+86. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 523 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Computing hashes of 475 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Computing hashes of 459 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Computing hashes of 444 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Computing hashes of 431 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Computing hashes of 425 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Computing hashes of 415 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Computing hashes of 413 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Computing hashes of 412 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+<suppressed ~333 debug messages>
+Removed a total of 111 cells.
+
+87. Executing OPT_DFF pass (perform DFF optimizations).
+
+88. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+Removed 53 unused cells and 277 unused wires.
+<suppressed ~54 debug messages>
+
+89. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+90. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 359 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+91. Executing OPT_DFF pass (perform DFF optimizations).
+
+92. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+93. Executing ABC pass (technology mapping using ABC).
+
+93.1. Extracting gate netlist of module `\tt_um_wontufree_mac_relu' to `<abc-temp-dir>/input.blif'..
+
+93.1.1. Executed ABC.
+Extracted 347 gates and 371 wires to a netlist network with 22 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library /tmp/yosys-abc-Qv4fop/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+93.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       22
+ABC RESULTS:            ANDNOT cells:      106
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOR cells:       24
+ABC RESULTS:               NOT cells:       14
+ABC RESULTS:                OR cells:       50
+ABC RESULTS:             ORNOT cells:       21
+ABC RESULTS:              XNOR cells:       22
+ABC RESULTS:               XOR cells:       60
+ABC RESULTS:        internal signals:      327
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+Removing global temp directory.
+
+94. Executing OPT pass (performing simple optimizations).
+
+94.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+94.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 338 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Computing hashes of 337 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+94.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+94.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+Removed 0 unused cells and 143 unused wires.
+<suppressed ~2 debug messages>
+
+94.5. Finished fast OPT passes.
+
+95. Executing HIERARCHY pass (managing design hierarchy).
+
+95.1. Analyzing design hierarchy..
+Top module:  \tt_um_wontufree_mac_relu
+
+95.2. Analyzing design hierarchy..
+Top module:  \tt_um_wontufree_mac_relu
+Removed 0 unused modules.
+
+96. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_wontufree_mac_relu...
+Found and reported 0 problems.
+
+97. Printing statistics.
+
+=== tt_um_wontufree_mac_relu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      324 wires
+      424 wire bits
+       20 public wires
+      120 public wire bits
+        8 ports
+       43 port bits
+      337 cells
+      106   $_ANDNOT_
+       22   $_AND_
+        1   $_MUX_
+        6   $_NAND_
+       23   $_NOR_
+       14   $_NOT_
+       21   $_ORNOT_
+       50   $_OR_
+       12   $_SDFFE_PP0P_
+       22   $_XNOR_
+       60   $_XOR_
+
+98. Executing OPT pass (performing simple optimizations).
+
+98.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+98.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 337 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+98.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_wontufree_mac_relu..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+98.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_wontufree_mac_relu.
+Performed a total of 0 changes.
+
+98.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_wontufree_mac_relu'.
+Computing hashes of 337 cells of `\tt_um_wontufree_mac_relu'.
+Finding duplicate cells in `\tt_um_wontufree_mac_relu'.
+Removed a total of 0 cells.
+
+98.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+98.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+
+98.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_wontufree_mac_relu.
+
+98.9. Finished fast OPT passes. (There is nothing left to do.)
+
+99. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~9 debug messages>
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /home/runner/work/tiny-mac-relu/tiny-mac-relu/runs/wokwi/tmp/6b420a56a1824761bfcc0dfd132f4732.lib ",
+   "modules": {
+      "\\tt_um_wontufree_mac_relu": {
+         "num_wires":         315,
+         "num_wire_bits":     373,
+         "num_pub_wires":     11,
+         "num_pub_wire_bits": 69,
+         "num_ports":         8,
+         "num_port_bits":     43,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         337,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 106,
+            "$_AND_": 22,
+            "$_MUX_": 1,
+            "$_NAND_": 6,
+            "$_NOR_": 23,
+            "$_NOT_": 14,
+            "$_ORNOT_": 21,
+            "$_OR_": 50,
+            "$_SDFFE_PP0P_": 12,
+            "$_XNOR_": 22,
+            "$_XOR_": 60
+         }
+      }
+   },
+      "design": {
+         "num_wires":         315,
+         "num_wire_bits":     373,
+         "num_pub_wires":     11,
+         "num_pub_wire_bits": 69,
+         "num_ports":         8,
+         "num_port_bits":     43,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         337,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 106,
+            "$_AND_": 22,
+            "$_MUX_": 1,
+            "$_NAND_": 6,
+            "$_NOR_": 23,
+            "$_NOT_": 14,
+            "$_ORNOT_": 21,
+            "$_OR_": 50,
+            "$_SDFFE_PP0P_": 12,
+            "$_XNOR_": 22,
+            "$_XOR_": 60
+         }
+      }
+}
+
+100. Printing statistics.
+
+=== tt_um_wontufree_mac_relu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      315 wires
+      373 wire bits
+       11 public wires
+       69 public wire bits
+        8 ports
+       43 port bits
+      337 cells
+      106   $_ANDNOT_
+       22   $_AND_
+        1   $_MUX_
+        6   $_NAND_
+       23   $_NOR_
+       14   $_NOT_
+       21   $_ORNOT_
+       50   $_OR_
+       12   $_SDFFE_PP0P_
+       22   $_XNOR_
+       60   $_XOR_
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_SDFFE_PP0P_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+
+[INFO] Applying tri-state buffer mapping from '/home/runner/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v'…
+
+101. Executing TECHMAP pass (map to technology primitives).
+
+101.1. Executing Verilog-2005 frontend: /home/runner/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v
+Parsing Verilog input from `/home/runner/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v' to AST representation.
+Generating RTLIL representation for module `$_TBUF_'.
+Successfully finished Verilog frontend.
+
+101.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+102. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+[INFO] Applying latch mapping from '/home/runner/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v'…
+
+103. Executing TECHMAP pass (map to technology primitives).
+
+103.1. Executing Verilog-2005 frontend: /home/runner/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v
+Parsing Verilog input from `/home/runner/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Successfully finished Verilog frontend.
+
+103.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+104. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+105. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_2 (noninv, pins=3, area=21.27) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_2 (noninv, pins=6, area=35.03) is a direct match for cell type $_DFFSR_NNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_2 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_2 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \sky130_fd_sc_hd__dfbbn_2 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    unmapped dff cell: $_DFFSR_PNN_
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+105.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\tt_um_wontufree_mac_relu':
+  mapped 12 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_2 cells.
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /home/runner/work/tiny-mac-relu/tiny-mac-relu/runs/wokwi/tmp/6b420a56a1824761bfcc0dfd132f4732.lib ",
+   "modules": {
+      "\\tt_um_wontufree_mac_relu": {
+         "num_wires":         339,
+         "num_wire_bits":     397,
+         "num_pub_wires":     11,
+         "num_pub_wire_bits": 69,
+         "num_ports":         8,
+         "num_port_bits":     43,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         361,
+         "num_submodules":       0,
+         "area":              255.244800,
+         "sequential_area":    255.244800,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 106,
+            "$_AND_": 22,
+            "$_MUX_": 25,
+            "$_NAND_": 6,
+            "$_NOR_": 23,
+            "$_NOT_": 14,
+            "$_ORNOT_": 21,
+            "$_OR_": 50,
+            "$_XNOR_": 22,
+            "$_XOR_": 60,
+            "sky130_fd_sc_hd__dfxtp_2": 12
+         }
+      }
+   },
+      "design": {
+         "num_wires":         339,
+         "num_wire_bits":     397,
+         "num_pub_wires":     11,
+         "num_pub_wire_bits": 69,
+         "num_ports":         8,
+         "num_port_bits":     43,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         361,
+         "num_submodules":       0,
+         "area":              255.244800,
+         "sequential_area":    255.244800,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 106,
+            "$_AND_": 22,
+            "$_MUX_": 25,
+            "$_NAND_": 6,
+            "$_NOR_": 23,
+            "$_NOT_": 14,
+            "$_ORNOT_": 21,
+            "$_OR_": 50,
+            "$_XNOR_": 22,
+            "$_XOR_": 60,
+            "sky130_fd_sc_hd__dfxtp_2": 12
+         }
+      }
+}
+
+106. Printing statistics.
+
+=== tt_um_wontufree_mac_relu ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      339        - wires
+      397        - wire bits
+       11        - public wires
+       69        - public wire bits
+        8        - ports
+       43        - port bits
+      361  255.245 cells
+      106        -   $_ANDNOT_
+       22        -   $_AND_
+       25        -   $_MUX_
+        6        -   $_NAND_
+       23        -   $_NOR_
+       14        -   $_NOT_
+       21        -   $_ORNOT_
+       50        -   $_OR_
+       22        -   $_XNOR_
+       60        -   $_XOR_
+       12  255.245   sky130_fd_sc_hd__dfxtp_2
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+
+   Chip area for module '\tt_um_wontufree_mac_relu': 255.244800
+     of which used for sequential elements: 255.244800 (100.00%)
+
+[INFO] Using generated ABC script '/home/runner/work/tiny-mac-relu/tiny-mac-relu/runs/wokwi/06-yosys-synthesis/AREA_0.abc'…
+
+107. Executing ABC pass (technology mapping using ABC).
+
+107.1. Extracting gate netlist of module `\tt_um_wontufree_mac_relu' to `/tmp/yosys-abc-OVeO7j/input.blif'..
+
+107.1.1. Executed ABC.
+Extracted 349 gates and 373 wires to a netlist network with 23 inputs and 21 outputs.
+Running ABC script: /tmp/yosys-abc-OVeO7j/abc.script
+ABC: ======== ABC command line "source /tmp/yosys-abc-OVeO7j/abc.script"
+ABC: + read_blif /tmp/yosys-abc-OVeO7j/input.blif 
+ABC: + read_lib -w /home/runner/work/tiny-mac-relu/tiny-mac-relu/runs/wokwi/tmp/6b420a56a1824761bfcc0dfd132f4732.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.02 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/home/runner/work/tiny-mac-relu/tiny-mac-relu/runs/wokwi/tmp/6b420a56a1824761bfcc0dfd132f4732.lib" has 175 cells (17 skipped: 14 seq; 3 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.03 sec
+ABC: Memory =    9.54 MB. Time =     0.03 sec
+ABC: Warning: Detected 2 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v /home/runner/work/tiny-mac-relu/tiny-mac-relu/runs/wokwi/06-yosys-synthesis/synthesis.abc.sdc 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__inv_2".
+ABC: Setting output load to be 33.442001.
+ABC: + source /home/runner/work/tiny-mac-relu/tiny-mac-relu/runs/wokwi/06-yosys-synthesis/AREA_0.abc 
+ABC: Error: The network is combinational.
+ABC: WireLoad = "none"  Gates =    216 (  3.7 %)   Cap = 11.4 ff (  0.9 %)   Area =     2005.67 ( 95.4 %)   Delay =  4299.21 ps  ( 18.1 %)               
+ABC: Path  0 --      23 : 0    7 pi                       A =   0.00  Df =  51.9  -28.8 ps  S =  78.0 ps  Cin =  0.0 ff  Cout =  15.7 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --     143 : 2    2 sky130_fd_sc_hd__and2b_2 A =   8.76  Df = 289.4  -39.6 ps  S =  70.8 ps  Cin =  1.6 ff  Cout =  10.6 ff  Cmax = 310.4 ff  G =  644  
+ABC: Path  2 --     147 : 2    2 sky130_fd_sc_hd__xnor2_2 A =  16.27  Df = 495.7  -84.1 ps  S = 194.3 ps  Cin =  8.5 ff  Cout =  10.9 ff  Cmax = 121.8 ff  G =  125  
+ABC: Path  3 --     163 : 2    2 sky130_fd_sc_hd__xnor2_2 A =  16.27  Df = 708.1  -86.8 ps  S = 224.9 ps  Cin =  8.5 ff  Cout =  13.6 ff  Cmax = 121.8 ff  G =  154  
+ABC: Path  4 --     167 : 2    2 sky130_fd_sc_hd__xnor2_2 A =  16.27  Df = 950.0  -94.3 ps  S = 226.1 ps  Cin =  8.5 ff  Cout =  13.7 ff  Cmax = 121.8 ff  G =  155  
+ABC: Path  5 --     198 : 2    2 sky130_fd_sc_hd__xnor2_2 A =  16.27  Df =1176.5 -100.5 ps  S = 193.3 ps  Cin =  8.5 ff  Cout =  10.9 ff  Cmax = 121.8 ff  G =  123  
+ABC: Path  6 --     201 : 2    4 sky130_fd_sc_hd__xor2_2  A =  16.27  Df =1378.5  -30.6 ps  S = 203.3 ps  Cin =  8.6 ff  Cout =  12.7 ff  Cmax = 130.0 ff  G =  142  
+ABC: Path  7 --     204 : 4    4 sky130_fd_sc_hd__or4bb_2 A =  12.51  Df =2037.3 -431.1 ps  S = 134.9 ps  Cin =  1.5 ff  Cout =  13.2 ff  Cmax = 312.2 ff  G =  855  
+ABC: Path  8 --     207 : 5    3 sky130_fd_sc_hd__a221o_2 A =  11.26  Df =2418.6 -645.6 ps  S =  70.2 ps  Cin =  2.3 ff  Cout =   9.1 ff  Cmax = 299.4 ff  G =  372  
+ABC: Path  9 --     209 : 3    3 sky130_fd_sc_hd__a21o_2  A =   8.76  Df =2649.5 -683.8 ps  S =  57.1 ps  Cin =  2.4 ff  Cout =   8.6 ff  Cmax = 309.5 ff  G =  348  
+ABC: Path 10 --     212 : 5    2 sky130_fd_sc_hd__a311o_2 A =  11.26  Df =3034.0 -841.8 ps  S =  59.4 ps  Cin =  2.3 ff  Cout =   5.0 ff  Cmax = 298.5 ff  G =  206  
+ABC: Path 11 --     215 : 5    3 sky130_fd_sc_hd__a311o_2 A =  11.26  Df =3430.2-1059.6 ps  S =  64.1 ps  Cin =  2.3 ff  Cout =   6.5 ff  Cmax = 298.5 ff  G =  271  
+ABC: Path 12 --     221 : 4   11 sky130_fd_sc_hd__and4_2  A =  10.01  Df =3754.1 -988.1 ps  S = 262.8 ps  Cin =  1.5 ff  Cout =  47.9 ff  Cmax = 300.3 ff  G = 2982  
+ABC: Path 13 --     254 : 3    1 sky130_fd_sc_hd__and3b_2 A =  10.01  Df =4002.7 -699.6 ps  S =  41.6 ps  Cin =  1.5 ff  Cout =   2.5 ff  Cmax = 309.5 ff  G =  158  
+ABC: Path 14 --     255 : 5    1 sky130_fd_sc_hd__o221a_2 A =  11.26  Df =4299.2 -681.0 ps  S = 196.2 ps  Cin =  2.3 ff  Cout =  33.4 ff  Cmax = 281.1 ff  G = 1424  
+ABC: Start-point = pi22 (\ui_in [0]).  End-point = po18 ($auto$rtlil.cc:3583:MuxGate$1653).
+ABC: netlist                       : i/o =   23/   21  lat =    0  nd =   216  edge =    575  area =2006.15  delay =14.00  lev = 14
+ABC: + write_blif /tmp/yosys-abc-OVeO7j/output.blif 
+
+107.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a211o_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21o_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_2 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__a221o_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a22o_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2o_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a311o_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__and2_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__and2b_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__and3_2 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__and3b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and4_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand3_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o211a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_2 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__o31a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__or3_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4bb_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_2 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__xor2_2 cells:       11
+ABC RESULTS:        internal signals:      329
+ABC RESULTS:           input signals:       23
+ABC RESULTS:          output signals:       21
+Removing temp directory.
+Removing global temp directory.
+
+108. Executing SETUNDEF pass (replace undef values with defined constants).
+
+109. Executing HILOMAP pass (mapping to constant drivers).
+
+110. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+111. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_wontufree_mac_relu..
+Removed 0 unused cells and 388 unused wires.
+<suppressed ~14 debug messages>
+
+112. Executing INSBUF pass (insert buffer cells for connected wires).
+Add tt_um_wontufree_mac_relu/$auto$insbuf.cc:97:execute$1909: \acc_over_255 -> \uio_out [0]
+
+113. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_wontufree_mac_relu...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /home/runner/work/tiny-mac-relu/tiny-mac-relu/runs/wokwi/tmp/6b420a56a1824761bfcc0dfd132f4732.lib ",
+   "modules": {
+      "\\tt_um_wontufree_mac_relu": {
+         "num_wires":         228,
+         "num_wire_bits":     263,
+         "num_pub_wires":     21,
+         "num_pub_wire_bits": 56,
+         "num_ports":         8,
+         "num_port_bits":     43,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         244,
+         "num_submodules":       0,
+         "area":              2322.227200,
+         "sequential_area":    255.244800,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a211o_2": 1,
+            "sky130_fd_sc_hd__a211oi_2": 1,
+            "sky130_fd_sc_hd__a21bo_2": 1,
+            "sky130_fd_sc_hd__a21o_2": 5,
+            "sky130_fd_sc_hd__a21oi_2": 13,
+            "sky130_fd_sc_hd__a221o_2": 1,
+            "sky130_fd_sc_hd__a22o_2": 2,
+            "sky130_fd_sc_hd__a2bb2o_2": 1,
+            "sky130_fd_sc_hd__a311o_2": 2,
+            "sky130_fd_sc_hd__a311oi_2": 1,
+            "sky130_fd_sc_hd__a31o_2": 6,
+            "sky130_fd_sc_hd__and2_2": 11,
+            "sky130_fd_sc_hd__and2b_2": 6,
+            "sky130_fd_sc_hd__and3_2": 17,
+            "sky130_fd_sc_hd__and3b_2": 1,
+            "sky130_fd_sc_hd__and4_2": 2,
+            "sky130_fd_sc_hd__buf_2": 1,
+            "sky130_fd_sc_hd__conb_1": 15,
+            "sky130_fd_sc_hd__dfxtp_2": 12,
+            "sky130_fd_sc_hd__inv_2": 8,
+            "sky130_fd_sc_hd__nand2_2": 25,
+            "sky130_fd_sc_hd__nand2b_2": 2,
+            "sky130_fd_sc_hd__nand3_2": 2,
+            "sky130_fd_sc_hd__nor2_2": 21,
+            "sky130_fd_sc_hd__nor3_2": 5,
+            "sky130_fd_sc_hd__o211a_2": 2,
+            "sky130_fd_sc_hd__o211ai_2": 1,
+            "sky130_fd_sc_hd__o21a_2": 2,
+            "sky130_fd_sc_hd__o21ai_2": 4,
+            "sky130_fd_sc_hd__o21ba_2": 9,
+            "sky130_fd_sc_hd__o221a_2": 11,
+            "sky130_fd_sc_hd__o31a_2": 2,
+            "sky130_fd_sc_hd__o31ai_2": 1,
+            "sky130_fd_sc_hd__or2_2": 11,
+            "sky130_fd_sc_hd__or3_2": 4,
+            "sky130_fd_sc_hd__or3b_2": 1,
+            "sky130_fd_sc_hd__or4bb_2": 2,
+            "sky130_fd_sc_hd__xnor2_2": 21,
+            "sky130_fd_sc_hd__xor2_2": 11
+         }
+      }
+   },
+      "design": {
+         "num_wires":         228,
+         "num_wire_bits":     263,
+         "num_pub_wires":     21,
+         "num_pub_wire_bits": 56,
+         "num_ports":         8,
+         "num_port_bits":     43,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         244,
+         "num_submodules":       0,
+         "area":              2322.227200,
+         "sequential_area":    255.244800,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a211o_2": 1,
+            "sky130_fd_sc_hd__a211oi_2": 1,
+            "sky130_fd_sc_hd__a21bo_2": 1,
+            "sky130_fd_sc_hd__a21o_2": 5,
+            "sky130_fd_sc_hd__a21oi_2": 13,
+            "sky130_fd_sc_hd__a221o_2": 1,
+            "sky130_fd_sc_hd__a22o_2": 2,
+            "sky130_fd_sc_hd__a2bb2o_2": 1,
+            "sky130_fd_sc_hd__a311o_2": 2,
+            "sky130_fd_sc_hd__a311oi_2": 1,
+            "sky130_fd_sc_hd__a31o_2": 6,
+            "sky130_fd_sc_hd__and2_2": 11,
+            "sky130_fd_sc_hd__and2b_2": 6,
+            "sky130_fd_sc_hd__and3_2": 17,
+            "sky130_fd_sc_hd__and3b_2": 1,
+            "sky130_fd_sc_hd__and4_2": 2,
+            "sky130_fd_sc_hd__buf_2": 1,
+            "sky130_fd_sc_hd__conb_1": 15,
+            "sky130_fd_sc_hd__dfxtp_2": 12,
+            "sky130_fd_sc_hd__inv_2": 8,
+            "sky130_fd_sc_hd__nand2_2": 25,
+            "sky130_fd_sc_hd__nand2b_2": 2,
+            "sky130_fd_sc_hd__nand3_2": 2,
+            "sky130_fd_sc_hd__nor2_2": 21,
+            "sky130_fd_sc_hd__nor3_2": 5,
+            "sky130_fd_sc_hd__o211a_2": 2,
+            "sky130_fd_sc_hd__o211ai_2": 1,
+            "sky130_fd_sc_hd__o21a_2": 2,
+            "sky130_fd_sc_hd__o21ai_2": 4,
+            "sky130_fd_sc_hd__o21ba_2": 9,
+            "sky130_fd_sc_hd__o221a_2": 11,
+            "sky130_fd_sc_hd__o31a_2": 2,
+            "sky130_fd_sc_hd__o31ai_2": 1,
+            "sky130_fd_sc_hd__or2_2": 11,
+            "sky130_fd_sc_hd__or3_2": 4,
+            "sky130_fd_sc_hd__or3b_2": 1,
+            "sky130_fd_sc_hd__or4bb_2": 2,
+            "sky130_fd_sc_hd__xnor2_2": 21,
+            "sky130_fd_sc_hd__xor2_2": 11
+         }
+      }
+}
+
+114. Printing statistics.
+
+=== tt_um_wontufree_mac_relu ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      228        - wires
+      263        - wire bits
+       21        - public wires
+       56        - public wire bits
+        8        - ports
+       43        - port bits
+      244 2.32E+03 cells
+        1    10.01   sky130_fd_sc_hd__a211o_2
+        1   12.512   sky130_fd_sc_hd__a211oi_2
+        1    10.01   sky130_fd_sc_hd__a21bo_2
+        5   43.792   sky130_fd_sc_hd__a21o_2
+       13  113.859   sky130_fd_sc_hd__a21oi_2
+        1   11.261   sky130_fd_sc_hd__a221o_2
+        2   20.019   sky130_fd_sc_hd__a22o_2
+        1   11.261   sky130_fd_sc_hd__a2bb2o_2
+        2   22.522   sky130_fd_sc_hd__a311o_2
+        1   15.014   sky130_fd_sc_hd__a311oi_2
+        6    52.55   sky130_fd_sc_hd__a31o_2
+       11   82.579   sky130_fd_sc_hd__and2_2
+        6    52.55   sky130_fd_sc_hd__and2b_2
+       17  127.622   sky130_fd_sc_hd__and3_2
+        1    10.01   sky130_fd_sc_hd__and3b_2
+        2   20.019   sky130_fd_sc_hd__and4_2
+        1    5.005   sky130_fd_sc_hd__buf_2
+       15   56.304   sky130_fd_sc_hd__conb_1
+       12  255.245   sky130_fd_sc_hd__dfxtp_2
+        8   30.029   sky130_fd_sc_hd__inv_2
+       25    156.4   sky130_fd_sc_hd__nand2_2
+        2   17.517   sky130_fd_sc_hd__nand2b_2
+        2   20.019   sky130_fd_sc_hd__nand3_2
+       21  131.376   sky130_fd_sc_hd__nor2_2
+        5   50.048   sky130_fd_sc_hd__nor3_2
+        2   20.019   sky130_fd_sc_hd__o211a_2
+        1   12.512   sky130_fd_sc_hd__o211ai_2
+        2   17.517   sky130_fd_sc_hd__o21a_2
+        4   35.034   sky130_fd_sc_hd__o21ai_2
+        9   90.086   sky130_fd_sc_hd__o21ba_2
+       11  123.869   sky130_fd_sc_hd__o221a_2
+        2   20.019   sky130_fd_sc_hd__o31a_2
+        1   12.512   sky130_fd_sc_hd__o31ai_2
+       11   68.816   sky130_fd_sc_hd__or2_2
+        4   30.029   sky130_fd_sc_hd__or3_2
+        1    8.758   sky130_fd_sc_hd__or3b_2
+        2   25.024   sky130_fd_sc_hd__or4bb_2
+       21  341.578   sky130_fd_sc_hd__xnor2_2
+       11  178.922   sky130_fd_sc_hd__xor2_2
+
+   Chip area for module '\tt_um_wontufree_mac_relu': 2322.227200
+     of which used for sequential elements: 255.244800 (10.99%)
+
+115. Executing Verilog backend.
+Dumping module `\tt_um_wontufree_mac_relu'.
+
+116. Executing JSON backend.
