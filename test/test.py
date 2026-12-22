@@ -39,7 +39,7 @@ async def test_mac_relu_vectors(dut):
         dut.ui_in.value = ui_in
 
         await RisingEdge(dut.clk)
-        await Timer(1, unit="ns")
+        await Timer(40, unit="ns")  # allow gate-level unit delays to settle
 
         exp_y, exp_sat = model.step(rst_n, clr, acc_en, ui_in)
         got_y = int(dut.uo_out.value)
