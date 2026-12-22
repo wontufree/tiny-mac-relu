@@ -5,7 +5,7 @@ project:
   discord:      ""
   description:  "4-bit signed multiply-accumulate unit with 12-bit saturating accumulator, ReLU, and output saturation flag"
   language:     "Verilog"
-  clock_hz:     10000000    # 10 MHz target (see src/config.json CLOCK_PERIOD=100 ns)
+  clock_hz:     25000000    # 25 MHz target (see src/config.json CLOCK_PERIOD=40 ns)
 
   # Single tile is about 167x108 um in the SKY130 template.
   tiles: "1x1"
