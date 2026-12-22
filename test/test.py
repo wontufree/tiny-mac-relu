@@ -8,7 +8,7 @@ from pathlib import Path
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import RisingEdge, Timer
+from cocotb.triggers import ClockCycles, RisingEdge, Timer
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -28,6 +28,10 @@ async def test_mac_relu_vectors(dut):
     dut.rst_n.value = 0
     dut.ui_in.value = 0
     dut.uio_in.value = 0
+
+    # Give the gate-level netlist two clean reset edges before starting the
+    # vector sequence (avoids a time-0 clock/input race that can leave FFs X).
+    await ClockCycles(dut.clk, 2)
 
     model = MacReluModel()
     seq = build_sequence()
