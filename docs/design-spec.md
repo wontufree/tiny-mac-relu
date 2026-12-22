@@ -77,9 +77,9 @@ Tiny Tapeout 的芯片接口固定为 8 位专用输入 `ui_in`、8 位专用输
 - **`rst_n` 低有效同步复位**：符合 Tiny Tapeout 模板接口约定，复位后确定地从 0 开始，避免上电态不确定。
 - **没有单独做 bias（偏置）输入**：引脚有限；需要加 bias 时，可以把偏置当成额外一项 `x=1, w=bias` 串行累加进去，复用同一个 MAC，不需要增加硬件。（若要支持真正独立的 bias 引脚，可以后续扩展。）
 
-### 3.5 为什么时钟先定 10 MHz
+### 3.5 为什么时钟先定 10 MHz，再收紧到 50 MHz
 
-Tiny Tapeout 的 demo 板和云构建常用较低时钟保证所有设计都能收敛。这个设计只有一个 4×4 乘法器、12 位加法器和 12 位寄存器，10 MHz（100 ns）时序余量充足；先以 10 MHz 作为基线约束，综合和布局布线后再看时序报告，优化阶段再尝试收紧到 50 MHz（20 ns），对比优化前后的频率、面积和验证结果。
+Tiny Tapeout 的 demo 板和云构建常用较低时钟保证所有设计都能收敛。这个设计只有一个 4×4 乘法器、12 位加法器和 12 位寄存器，先以 10 MHz（100 ns）作为基线约束，等 RTL 验证和云构建都通过后，再用时序报告决定能收紧到多少。优化阶段实测：25 MHz（40 ns）与 50 MHz（20 ns）均能收敛，最终定在 **50 MHz（20 ns，setup 余量约 3.96 ns）**，面积和标准单元数不变；如果直接上 100 MHz，按当前关键路径估算会违反 setup，因此没有继续收紧。
 
 ## 4. 微架构
 
@@ -123,27 +123,79 @@ Tiny Tapeout 的 demo 板和云构建常用较低时钟保证所有设计都能�
 
 - 输入：`ui_in[7:0]` 全部使用（x 4 位 + w 4 位），`uio_in[1:0]` 使用（acc_en、clr），`clk`、`rst_n` 使用，`ena` 保留。
 - 输出：`uo_out[7:0]` 全部使用，`uio_out[0]` 使用，`uio_oe=8'h01`。
-- 目标 tile：`1x1`；目标时钟：10 MHz（基线）。
+- 目标 tile：`1x1`；最终目标时钟：50 MHz（20 ns，`src/config.json` 的 `CLOCK_PERIOD=20`，`info.yaml` 的 `clock_hz=50000000`）。
 
-## 7. 验证结果（v0.1 基线）
+## 7. 验证结果与云构建记录
+
+**本地回归（v0.2 最终版）**
 
 | 验证项 | 方法 | 结果 |
 |---|---|---|
 | RTL 功能 | 2,118 个周期向量（定向 + 1,500 周期约束随机）与 Python 黄金模型逐周期比对 | PASS，0 mismatch |
 | 乘积穷举 | 遍历全部 16×16 有符号输入组合 | PASS |
 | 边界/饱和 | ReLU 归零、255/256 截断、累加 +2047/−2048 饱和、清零优先级 | PASS |
+| cocotb 测试 | `test/test.py`（本地 Icarus Verilog 12） | PASS，2,118 向量，0 mismatch |
 | 门级等价 | Yosys 综合网表 + `simcells.v` 再跑同一套 2,118 向量 | PASS，0 mismatch |
-| 综合统计 | Yosys `synth` | 276 cells，12 个触发器，无锁存器 |
-| 物理实现 | Tiny Tapeout GitHub Actions（LibreLane + SKY130A） | 待推送后运行，结果回填 |
+| 本地综合统计 | Yosys 通用映射 `synth` | 276 cells，12 个触发器，无锁存器 |
 
-复现命令：`./scripts/run_local.sh`（需要本地 `iverilog`、`yowasp-yosys` 或 `yosys`）。
+复现命令：`./scripts/run_local.sh`（依赖 `~/Development/tools` 下的 Icarus Verilog 12 与 `yowasp-yosys`）。
 
-## 8. 后续优化方向（先测后改）
+**GitHub Actions 云构建（Tiny Tapeout / LibreLane / SKY130A）**
 
-1. 读取云构建的时序/面积报告，记录基线 WNS、面积、单元数；
-2. 尝试把时钟约束从 100 ns 收紧到 20 ns（50 MHz），检查是否仍能收敛，理解 Fmax 与面积/布线的关系；
-3. 如有需要，把乘法与累加分到两级流水线（先寄存乘积），比较“面积/频率/延迟”的权衡；
-4. 每次修改只改一个变量，跑完整回归和门级验证，指标变差就回退，并记录在优化对照表里。
+- 仓库：<https://github.com/wontufree/tiny-mac-relu>
+- GDS workflow #6（50 MHz 最终版）：<https://github.com/wontufree/tiny-mac-relu/actions/runs/51032506303>
+- 产物分支：`artifacts`（每次 `gds` workflow 由 `publish` job 自动更新，包含 GDS/OAS、门级网表、SPEF、LEF、GDS 日志、precheck 报告、门级测试结果和渲染图）
+- 本地交付副本：`电子信息技术前沿-EDA作业` 目录（GDS、渲染图、报告、指标表）
+
+| 检查项（50 MHz 最终版） | 结果 |
+|---|---|
+| precheck（Magic DRC、KLayout FEOL/BEOL/offgrid、pin/boundary/layer、Verilog syntax 等 19 项） | 19/19 全部通过 |
+| 门级测试（cocotb + SKY130 门级网表，2,118 向量） | PASS，0 failures |
+| Magic DRC / LVS / illegal overlap | 0 errors |
+| Setup / hold 时序违例 | 0 / 0 |
+| Setup worst slack @ 50 MHz（20 ns 约束，ss 100C 1.8V 角） | **+3.964 ns** |
+| Hold worst slack | **+0.182 ns** |
+| 标准单元数 / 面积 | **503 cells / 2984.11 µm²** |
+| Core / Die 面积 | 16493.3 µm² / 17954.7 µm²（161.0 × 111.52 µm，1×1 tile） |
+| 利用率 / 布线长度 | 18.09% / 5231 µm |
+| 触发器数 | 12 |
+| 功耗（流程估算，1.8V 标称角，50 MHz） | 0.2254 mW |
+| 流程错误 | 0 |
+
+说明：流程报告仍有 33 处 slow-corner `max_slew` 告警（Fast/typical 角为 0），但 precheck、门级测试、DRC/LVS 和时序均通过；这是当前设计的一个已知余量点，记录在案，不隐瞒。
+
+## 8. 迭代与优化记录
+
+### 8.1 修改与再验证（功能 bug 修复）
+
+| 版本 | 现象 / 修改 | 再验证 |
+|---|---|---|
+| v0.1 → v0.2（第一次修复） | 云端门级测试在 unit-delay 下 `Timer(1 ns)` 采样过早，读到的组合输出尚未稳定 | 改为 `Timer(40 ns)`，本地 cocotb RTL 回归通过；云端仍失败 |
+| v0.2 → v0.2.1（第二次修复） | 云端门级测试在时刻 0 的时钟/输入竞争后读到 `uo_out` 含 X（`Can't convert LogicArray to int`） | 在向量序列前显式执行 2 个复位时钟沿；本地 cocotb 回归通过；云端 GDS run #4 全套通过 |
+
+### 8.2 优化：收紧时钟约束（只改一个变量）
+
+保持 RTL 和面积目标不变，只修改 `src/config.json` 的 `CLOCK_PERIOD` 并同步 `info.yaml` 的 `clock_hz`，每次完整跑 RTL 回归、云 GDS、precheck 和门级测试。指标来自各次运行的 `metrics.csv` / `metrics.json`（SKY130A 三温角流程）：
+
+| 指标 | 基线 10 MHz (100 ns) | 中间 25 MHz (40 ns) | 最终 50 MHz (20 ns) |
+|---|---:|---:|---:|
+| 时钟约束 | 100 ns | 40 ns | 20 ns |
+| Setup worst slack | +67.964 ns | +19.964 ns | **+3.964 ns** |
+| Hold worst slack | +0.182 ns | +0.182 ns | +0.182 ns |
+| Setup / hold 违例 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 标准单元数 | 503 | 503 | 503 |
+| 标准单元面积 | 2984.11 µm² | 2984.11 µm² | 2984.11 µm² |
+| 触发器数 | 12 | 12 | 12 |
+| 布线长度 | 5231 µm | 5231 µm | 5231 µm |
+| 功耗（流程估算） | 0.0451 mW | 0.1127 mW | 0.2254 mW |
+| precheck / 门级测试 | 通过（run #4） | 通过 | 通过（run #6） |
+
+结论：
+
+- 时钟从 10 MHz 收紧到 50 MHz（**5×**），面积、单元数、布线长度完全不变，setup 仍为正余量，因此选择 50 MHz 作为最终约束并同步到 `info.yaml`。
+- 功耗随频率近似线性增加（45.1 µW → 112.7 µW → 225.4 µW，正好约 1×/2.5×/5×），说明每周期能量没有变差，增加的是单位时间吞吐。
+- 没有继续上 100 MHz：按当前关键路径逻辑延迟约 11.9 ns 加 20% 输入外部延迟的约束方式，100 MHz 下 setup 预算会不够（估算约 −4 ns），没有做无依据的尝试；如果以后要更高频率，需要改流水线（如寄存乘积）并重新验证功能与延迟。
+- 另一次未采用的尝试：把饱和比较和 ReLU/255 判断改成位级判断，Yosys generic 综合结果仍是 276 cells（工具本来已做等价优化），没有可测量收益，因此保留可读性更好的原始写法，不夸大优化。
 
 ## 9. 扩展方式
 
