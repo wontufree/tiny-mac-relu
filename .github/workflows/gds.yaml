@@ -37,3 +37,30 @@ jobs:
       - name: GL test
         uses: TinyTapeout/tt-gds-action/gl_test@ttsky27a
 
+  publish:
+    needs: [gds, precheck, gl_test]
+    if: always()
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+      - name: Publish artifacts to artifacts branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/publish
+          mkdir -p /tmp/publish
+          cp -r artifacts/* /tmp/publish/
+          cd /tmp/publish
+          git init -q
+          git checkout -q -b artifacts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "artifacts for run ${{ github.run_number }} (${{ github.sha }})"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push -f -q origin artifacts
